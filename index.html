@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MacNotes</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="desktop">
+        <!-- Top Menu Bar -->
+        <div id="menu-bar">
+            <div class="menu-left">
+                <i class="ph-fill ph-apple-logo mac-icon"></i>
+                <span class="menu-item active">Finder</span>
+                <span class="menu-item">File</span>
+                <span class="menu-item">Edit</span>
+                <span class="menu-item">View</span>
+                <span class="menu-item">Go</span>
+                <span class="menu-item">Window</span>
+                <span class="menu-item">Help</span>
+            </div>
+            <div class="menu-right">
+                <span id="role-indicator" class="menu-item">Student Mode</span>
+                <i class="ph ph-wifi-high menu-item"></i>
+                <i class="ph ph-battery-full menu-item"></i>
+                <span id="clock" class="menu-item">Mon 10:00 AM</span>
+            </div>
+        </div>
+
+        <!-- Finder Window Container -->
+        <div id="window-container">
+            <!-- Windows will be injected here -->
+        </div>
+
+        <!-- Dock -->
+        <div id="dock-container">
+            <div id="dock">
+                <div class="dock-item" data-app="finder">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c9/Finder_Icon_macOS_Big_Sur.png" alt="Finder">
+                    <div class="dot active"></div>
+                </div>
+                <!-- Additional dock items can go here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Templates -->
+    <template id="finder-window-template">
+        <div class="mac-window finder-window" style="top: 100px; left: 150px;">
+            <div class="title-bar">
+                <div class="window-controls">
+                    <div class="control-btn close"></div>
+                    <div class="control-btn minimize"></div>
+                    <div class="control-btn maximize"></div>
+                </div>
+                <div class="window-title">MacNotes</div>
+                <div class="window-actions">
+                    <button class="btn-icon"><i class="ph ph-caret-left"></i></button>
+                    <button class="btn-icon"><i class="ph ph-caret-right"></i></button>
+                    <div class="breadcrumb">MacNotes</div>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="sidebar">
+                    <div class="sidebar-section">
+                        <div class="section-title">Favorites</div>
+                        <div class="sidebar-item active" data-path="root"><i class="ph-fill ph-house"></i> Home</div>
+                        <div class="sidebar-item" data-path="recent"><i class="ph-fill ph-clock"></i> Recents</div>
+                        <div class="sidebar-item" data-path="downloads"><i class="ph-fill ph-download-simple"></i> Downloads</div>
+                    </div>
+                </div>
+                <div class="main-content">
+                    <div class="view-options">
+                        <div class="folder-title">Semesters</div>
+                        <div class="view-toggles">
+                            <button class="btn-icon active"><i class="ph ph-squares-four"></i></button>
+                            <button class="btn-icon"><i class="ph ph-list"></i></button>
+                        </div>
+                    </div>
+                    <div class="file-grid" id="file-grid">
+                        <!-- Folders and files injected dynamically via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="hidden">
+        <!-- Admin Login Modal -->
+        <div id="login-modal" class="mac-modal hidden">
+            <div class="modal-header">
+                <h3>Unlock Admin Mode</h3>
+                <div class="modal-close"><i class="ph ph-x"></i></div>
+            </div>
+            <div class="modal-body">
+                <p>Enter the administrator password to manage resources.</p>
+                <input type="password" id="admin-pass" placeholder="Password" class="mac-input">
+            </div>
+            <div class="modal-footer">
+                <button class="mac-btn secondary btn-cancel">Cancel</button>
+                <button class="mac-btn primary" id="btn-login-submit">Unlock</button>
+            </div>
+        </div>
+
+        <!-- Upload/Suggest Modal -->
+        <div id="upload-modal" class="mac-modal hidden">
+            <div class="modal-header">
+                <h3 id="upload-modal-title">Upload Resource</h3>
+                <div class="modal-close"><i class="ph ph-x"></i></div>
+            </div>
+            <div class="modal-body">
+                <p id="upload-modal-desc">Select a file to add.</p>
+                <div class="file-drop-zone">
+                    <i class="ph ph-upload-simple"></i>
+                    <span>Drag and drop file here, or click to browse</span>
+                </div>
+                <input type="text" class="mac-input mt-10" placeholder="Resource Name (e.g. Module 1 Notes)">
+                <select class="mac-select mt-10">
+                    <option value="pdf">PDF Document</option>
+                    <option value="video">Video Lecture</option>
+                    <option value="other">Other File</option>
+                </select>
+            </div>
+            <div class="modal-footer">
+                <button class="mac-btn secondary btn-cancel">Cancel</button>
+                <button class="mac-btn primary" id="btn-upload-submit">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
